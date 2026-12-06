@@ -5,63 +5,53 @@
 section .data
     arr db 12,45,7,60,23,81,34,9,50,18
     len equ $ - arr
-
-    salida db 0,0,10,0,0,10 
+    salida db 0,0,10
 
 section .text
     global _start
 
 _start:
     mov rbp, [rsp+16]
+
     xor r15d, r15d
     mov r15b, [rbp]
-    sub r15b, '0'
-    imul r15, r15, 10
-    mov r14b, [rbp+1]
-    sub r14b, '0'
-    add r15b, r14b
+    sub r15d, '0'
+    imul r15d, r15d, 10
 
-    ; Inicializamos data para el loop
+    xor r14d, r14d
+    mov r14b, [rbp+1]
+    sub r14d, '0'
+    add r15d, r14d
+
     mov ecx, len
-    xor r14w, r14w ; acumulador de mayores
-    xor r13w, r13w ; acumulador de menores
-    
+    xor r14d, r14d
     mov r12, arr
 
 loopcito:
-    cmp r15b, byte [r12]
-    jg es_mayor
-    inc r13
-    jmp fin_loopcito
-es_mayor:
-    inc r14 
-fin_loopcito:
+    cmp byte [r12], r15b
+    jbe siguiente
+    inc r14d
+
+siguiente:
     inc r12
     loop loopcito
 
-    
-    ; ahora preparamos la salida
-    mov bl, 10    
-    mov rax, r14; cargamos los mayores
+    mov eax, r14d
+    mov bl, 10
     div bl
+
     add al, '0'
     add ah, '0'
     mov [salida], al
     mov [salida+1], ah
 
-    mov rax, r13
-    div bl
-    add al, '0'
-    add ah, '0'
-    mov [salida+3], al
-    mov [salida+4], ah
-
 abrir:
     push byte 2
     pop rax
+
     mov rdi, [rsp+24]
-    mov rsi, O_CREAT | O_APPEND | O_WRONLY
-    mov rdx, 664o
+    mov esi, O_CREAT | O_APPEND | O_WRONLY
+    mov edx, 664o
     syscall
 
     push rax
@@ -70,23 +60,22 @@ abrir:
 escribir:
     push byte 1
     pop rax
-    
-    mov rdi, rbx 
+
+    mov rdi, rbx
     mov rsi, salida
-    mov rdx, 6
+    mov edx, 3
     syscall
 
 cerrar:
     push byte 3
     pop rax
 
-    push rbx
-    pop rdi
-    
+    mov rdi, rbx
     syscall
 
 fin:
     push byte 60
     pop rax
+
     xor edi, edi
     syscall
