@@ -25,11 +25,11 @@ sudo apt install nasm binutils
 | 02 | [Crear archivos con nombres consecutivos](./02-crear-n-archivos/) |
 | 03 | [Consultar un elemento de una matriz](./03-consultar-elemento-en-matriz/) |
 | 04 | [Sumar los elementos de una fila](./04-sumar-fila-de-matriz/) |
-| 05 | Sumar los elementos de una columna |
-| 06 | Guardar la suma de una fila en un archivo |
-| 07 | Contar elementos mayores que un número |
-| 08 | Invertir una palabra y guardarla en un archivo |
-| 09 | Contar vocales minúsculas |
+| 05 | [Sumar los elementos de una columna](./05-sumar-columna-de-matriz) |
+| 06 | [Guardar la suma de una fila en un archivo](.06/escribir-suma-fila-matriz-en-archivo) |
+| 07 | [Contar elementos mayores que un número](./07-contar-elementos-mayores-que-un-numero) |
+| 08 | [Invertir una palabra y guardarla en un archivo](./escribir-palabra-invertida) |
+| 09 | [Contar vocales minúsculas](./contar-vocales-minusculas) |
 
 Cada carpeta contiene su propio README con el enunciado, las instrucciones de ejecución y ejemplos.
 
