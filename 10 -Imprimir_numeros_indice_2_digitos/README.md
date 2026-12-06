@@ -1,1 +1,1 @@
-
+El siguiente problema trata de un código desarrollado en assembly, el cual consiste en ingresar mediante la entrada de comandos de linux ./exe_nombre 12  y pueda imprimir en la consola el numero que se encuentra en la posicion ingresada. Se abarca funciones como el itoa y atoi para conversiones de caracteres a enteros y viceversa.
