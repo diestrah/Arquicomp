@@ -1,0 +1,12 @@
+# Archivos objeto
+*.o
+
+# Archivos de texto generados
+*.txt
+
+# Listados de NASM
+*.lst
+
+# Ejecutables y otros archivos generados en estas carpetas
+bin/
+build/
