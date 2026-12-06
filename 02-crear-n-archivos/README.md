@@ -19,4 +19,4 @@ Los archivos deben estar vacíos. Durante la ejecución no debe mostrarse ningú
 
 Puede asumir que los argumentos son válidos, que la palabra tiene entre 1 y 30 caracteres y que los archivos no existen previamente.
 
-Presente un único archivo `.asm`, sin subrutinas y sin utilizar la plantilla Schizone. Explique cómo funciona su solución. No hay restricciones de bytes ni de cantidad de syscalls.
+Presente un único archivo `.asm`, sin utilizar la plantilla Schizone. Explique cómo funciona su solución. No hay restricciones de bytes ni de cantidad de syscalls.
