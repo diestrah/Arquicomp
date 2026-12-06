@@ -107,4 +107,3 @@ ld contarApariciones.o -o exe_contarApariciones
 ```bash
 wc -c exe_contarApariciones
 ```
-
